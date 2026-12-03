@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="金恩添 · 品牌设计作品集：品牌全案、独立站、电商社媒与 AIGC 视觉作品。">
+<title>金恩添 · 品牌设计作品集</title>
+<style>
+  :root {
+    --paper: #fafafa;
+    --ink: #191b19;
+    --muted: #656962;
+    --line: #dedfd9;
+    --green: #c6f369;
+    --pad: clamp(22px, 5.5vw, 100px)
+  }
+  * { box-sizing: border-box }
+  html { scroll-behavior: smooth; scroll-padding-top: 100px }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif; -webkit-font-smoothing: antialiased }
+  button, a { -webkit-tap-highlight-color: transparent }
+  a { color: inherit; text-decoration: none }
+  button { font: inherit; color: inherit; cursor: pointer }
+  button:focus-visible, a:focus-visible { outline: 3px solid #659c20; outline-offset: 5px }
+  button { border: 0 }
+  img { display: block; max-width: 100% }
+  ::selection { background: var(--green) }
+  [hidden] { display: none !important }
+
+
+  .wrap { padding-inline: var(--pad) }
+  .eyebrow { font-size: 14px; letter-spacing: .12em; text-transform: uppercase }
+  .muted { color: var(--muted) }
+
+  header { height: 90px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); background: rgba(250, 250, 250, .96); position: sticky; top: 0; z-index: 10; gap: 24px }
+  .brand { font-size: 21px; font-weight: 800; letter-spacing: -1px; display: flex; gap: 12px; align-items: center }
+  .brand-mark { width: 28px; height: 28px; border-radius: 50%; background: var(--ink); position: relative; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; color: var(--green); font-size: 13px; font-weight: 700 }
+  .header-year { font-size: 14px; color: var(--muted); font-weight: 400; letter-spacing: 0; margin-left: 5px }
+  nav { display: flex; align-items: center; gap: 34px; font-size: 14px }
+  nav a { padding-block: 12px }
+  nav a:hover { color: #578120 }
+  .nav-contact { border: 1px solid var(--line); border-radius: 30px; padding: 10px 20px }
+
+  .portfolio-cover { margin: 0; width: 100%; overflow: hidden; background: var(--paper) }
+  .portfolio-cover img { display: block; width: 100%; height: auto }
+
+  .hero { padding-top: 64px; padding-bottom: 68px }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 46px }
+  .hero-top .eyebrow:last-child { letter-spacing: .03em }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1.02fr; gap: 5vw; align-items: center }
+  .hero h1 { font-size: clamp(44px, 5.5vw, 88px); letter-spacing: -.065em; line-height: 1.22; margin: 0 0 24px; font-weight: 600 }
+  .hero h1 em { font-style: normal; position: relative; z-index: 0; white-space: nowrap }
+  .hero h1 em:after { content: ""; position: absolute; left: 0; bottom: 6px; height: 19%; width: 100%; background: var(--green); z-index: -1 }
+  .hero-copy>p { max-width: 405px; font-size: 16px; line-height: 1.9; color: var(--muted); margin: 0 0 30px }
+  .pill { display: inline-flex; justify-content: center; align-items: center; border-radius: 40px; padding: 15px 25px; font-size: 14px; background: var(--ink); color: white; gap: 14px; min-height: 48px }
+  .pill:hover { background: #3b4234 }
+  .pill .dot { width: 6px; height: 6px; background: var(--green); border-radius: 50% }
+  .hero-art { position: relative; background: #ecece7; overflow: hidden; border-radius: 3px; display: block }
+  .hero-art img { width: 100%; aspect-ratio: 1.18; object-fit: cover; object-position: 50% 50%; transition: transform .7s }
+  .hero-art:hover img { transform: scale(1.025) }
+  .hero-caption { position: absolute; bottom: 16px; left: 16px; right: 16px; display: flex; justify-content: space-between; align-items: center; background: rgba(255, 255, 255, .94); padding: 12px 16px; font-size: 14px; border-radius: 2px; gap: 12px }
+  .hero-bottom { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 23px; margin-top: 48px; gap: 20px; font-size: 14px }
+  .services { display: flex; flex: 1; justify-content: space-between; gap: 24px; font-size: clamp(17px, 1.7vw, 23px); letter-spacing: .02em }
+  .hero-bottom .muted { font-size: 14px }
+
+  .works { padding-top: 48px; padding-bottom: 100px; border-top: 1px solid var(--line) }
+  .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 35px }
+  h2 { font-weight: 500; font-size: clamp(31px, 3vw, 48px); letter-spacing: -.05em; margin: 10px 0 0 }
+  .section-head p { margin: 0; font-size: 14px; line-height: 1.7 }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 36px }
+  .filter { border: 1px solid var(--line); padding: 10px 19px; border-radius: 24px; font-size: 14px; background: transparent }
+  .filter[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: white }
+  .filter:hover { border-color: var(--ink) }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 43px 26px }
+  .card { min-width: 0 }
+  .card-button { padding: 0; width: 100%; background: none; text-align: left; display: block }
+  .card-image { overflow: hidden; background: #ededeb; position: relative; border-radius: 3px; aspect-ratio: 16/10 }
+  .card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .55s }
+  .card:hover .card-image img { transform: scale(1.035) }
+  .view-badge { position: absolute; bottom: 15px; right: 15px; padding: 9px 15px; border-radius: 24px; background: white; font-size: 14px; opacity: 0; transform: translateY(6px); transition: .25s }
+  .card:hover .view-badge, .card-button:focus-visible .view-badge { opacity: 1; transform: none }
+  .card-info { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding-top: 16px }
+  .card h3 { font-size: 21px; font-weight: 500; letter-spacing: -.02em; margin: 0 0 8px }
+  .card p { font-size: 14px; color: var(--muted); margin: 0; line-height: 1.6 }
+  .card-type { font-size: 12px; border: 1px solid var(--line); border-radius: 20px; padding: 5px 10px; white-space: nowrap; margin-top: 2px }
+  .work-note { margin-top: 35px; font-size: 14px; color: var(--muted); display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); padding-top: 20px }
+
+  .about { background: #eeefea; padding-top: 75px; padding-bottom: 80px }
+  .about-layout { display: grid; grid-template-columns: .76fr 1.3fr; gap: 9vw; align-items: start }
+  .portrait-wrap { max-width: 350px }
+  .portrait-wrap img { width: 100%; aspect-ratio: 4/4.5; object-fit: cover; object-position: center 35% }
+  .portrait-caption { display: flex; justify-content: space-between; font-size: 14px; margin-top: 14px }
+  .about h2 { font-size: clamp(31px, 3.4vw, 54px); margin-bottom: 28px; line-height: 1.4 }
+  .about-copy { font-size: 16px; line-height: 2; color: #555a52; max-width: 650px }
+  .expertise { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 25px }
+  .expertise span { border: 1px solid #cdd0c6; padding: 8px 13px; border-radius: 30px; font-size: 14px }
+  .clients { margin-top: 42px; border-top: 1px solid #cdd0c6; padding-top: 22px }
+  .client-list { font-size: clamp(16px, 1.6vw, 22px); font-weight: 600; display: flex; flex-wrap: wrap; gap: 16px 28px; margin-top: 18px }
+  .clients small { font-size: 12px; color: var(--muted); display: block; margin-top: 15px }
+
+  .contact { padding-top: 78px; padding-bottom: 55px }
+  .contact-layout { display: flex; justify-content: space-between; align-items: center; gap: 30px }
+  .contact h2 { font-size: clamp(37px, 5vw, 76px); line-height: 1.3; margin-bottom: 20px }
+  .contact p { font-size: 16px; color: var(--muted); line-height: 1.8 }
+  .contact-side { display: flex; align-items: center; gap: 24px }
+  .contact-side img { width: 128px; height: 128px; border: 8px solid white; box-shadow: 0 0 0 1px var(--line) }
+  .contact-side p { font-size: 14px; line-height: 1.8 }
+  .qr-box { display: flex; flex-direction: column; align-items: center }
+  .qr-tel { margin: 12px 0 0; font-size: 14px; color: var(--ink); letter-spacing: .02em }
+  .footer { display: flex; justify-content: space-between; gap: 24px; margin-top: 75px; border-top: 1px solid var(--line); padding-top: 23px; font-size: 12px; color: var(--muted) }
+  .footer a { font-size: 14px }
+
+  /* 动效位 */
+  .gif-slot { position: relative }
+  .gif-slot .slot-img { display: block; width: 100% }
+  .gif-badge { position: absolute; top: 10px; left: 10px; background: var(--green); color: #191b19; font-size: 12px; padding: 5px 10px; border-radius: 20px; font-weight: 600 }
+
+  /* 项目详情弹窗 */
+  .project-source { display: none }
+  .project-source:target { display: block; position: fixed; inset: 3vh 3vw; z-index: 30; overflow: auto; background: var(--paper); border-radius: 5px; box-shadow: 0 0 0 100vmax rgba(15, 18, 14, .85); overscroll-behavior: contain }
+  .project-source .modal-head h2 { font-size: 19px; margin: 0 }
+  html:has(.project-source:target) { overflow: hidden }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 2; background: rgba(250, 250, 250, .97); padding: 17px 24px; border-bottom: 1px solid var(--line); gap: 18px }
+  .modal-head h2 { font-size: 19px; margin: 0; letter-spacing: 0 }
+  .modal-head p { font-size: 12px; color: var(--muted); margin: 6px 0 0 }
+  .close { border: 1px solid var(--line); background: white; border-radius: 50%; width: 42px; height: 42px; font-size: 25px; flex-shrink: 0; display: flex; align-items: center; justify-content: center }
+  .modal-intro { padding: 27px 30px; font-size: 16px; line-height: 1.9; color: var(--muted); max-width: 900px }
+  .gallery { padding: 0 20px 20px; display: grid; gap: 15px }
+  .gallery figure { margin: 0; background: #e8e9e4 }
+  .gallery img { width: 100%; height: auto; cursor: zoom-in }
+  .gallery figcaption { padding: 10px 14px; font-size: 12px; color: var(--muted); background: var(--paper) }
+  .gallery figure.gif-slot img { max-width: 560px; margin: 0 auto }
+  .modal-footer { display: flex; justify-content: space-between; gap: 16px; padding: 20px 25px 30px }
+  .secondary { border: 1px solid var(--line); border-radius: 24px; padding: 11px 19px; background: white; font-size: 14px }
+  .secondary:hover { background: var(--green) }
+
+  @media (max-width: 800px) {
+    header { height: 74px }
+    .header-year { display: none }
+    nav { gap: 20px }
+    .hero { padding-top: 35px }
+    .hero h1 { font-size: 46px }
+    .hero-copy>p { font-size: 14px }
+    .hero-caption { font-size: 12px; padding: 10px; left: 10px; right: 10px; bottom: 10px }
+    .services { gap: 14px }
+    .about-layout { gap: 6vw; grid-template-columns: .75fr 1.25fr }
+    .contact-layout { align-items: flex-start }
+    .quote-grid { grid-template-columns: 1fr }
+  }
+  @media (max-width: 600px) {
+    html { scroll-padding-top: 88px }
+    .brand { font-size: 18px; gap: 8px }
+    .brand-mark { width: 23px; height: 23px; font-size: 11px }
+    nav { gap: 17px; font-size: 14px }
+    .nav-contact { padding: 8px 12px }
+    .hero-grid { grid-template-columns: 1fr; gap: 32px }
+    .hero h1 { font-size: clamp(45px, 11.6vw, 66px) }
+    .hero-bottom { flex-direction: column; gap: 13px }
+    .services { justify-content: space-between; font-size: 15px }
+    .grid { grid-template-columns: 1fr; gap: 30px }
+    .about-layout { grid-template-columns: 1fr; gap: 32px }
+    .portrait-wrap { max-width: 220px }
+    .contact-layout { display: block }
+    .contact-side { flex-direction: row; align-items: center; margin-top: 25px; gap: 20px }
+    .project-source:target { inset: 0; border-radius: 0 }
+  }
+</style>
+</head>
+<body>
+
+
+<header class="wrap">
+  <a class="brand" href="#"><span class="brand-mark">金</span>金恩添<span class="header-year">/ 品牌设计师</span></a>
+  <nav aria-label="主导航">
+    <a href="#works">作品</a>
+    <a href="#about">关于</a>
+    <a class="nav-contact" href="#contact">联系我</a>
+  </nav>
+</header>
+
+<section class="portfolio-cover" aria-label="作品集封面">
+  <img src="assets/images/cover.jpg" alt="作品集封面" fetchpriority="high">
+</section>
+
+<main>
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-top"><span class="eyebrow">Brand Designer</span><span class="eyebrow muted">Selected works · 2026</span></div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-title">让想法，<br>被<em>看见。</em></h1>
+        <p>我是金恩添，一名品牌设计师，<br>把抽象的概念<br>转化为可落地商业方案。</p>
+        <a class="pill" href="#works"><span class="dot" aria-hidden="true"></span>探索我的作品</a>
+      </div>
+      <a href="#source-p1" class="hero-art gif-slot" aria-label="查看项目 01">
+        <img class="slot-img" src="assets/images/hero.jpg" alt="喜运宝 · 天然东方珠宝">
+        <span class="hero-caption"><span>喜运宝</span><span>天然东方珠宝</span></span>
+      </a>
+    </div>
+    <div class="hero-bottom">
+      <div class="services"><span>品牌设计</span><span>独立站</span><span>电商社媒</span><span>AIGC</span></div>
+    </div>
+  </section>
+
+  <section class="works wrap" id="works" aria-labelledby="works-title">
+    <div class="section-head">
+      <div><span class="eyebrow muted">Selected Projects</span><h2 id="works-title">精选作品</h2></div>
+      <p class="muted">策略先行，<br>视觉落地。</p>
+    </div>
+    <div class="filters" role="group" aria-label="按作品类别筛选">
+      <button class="filter" data-filter="all" aria-pressed="true">全部作品 <span style="opacity:.55;margin-left:5px">6</span></button>
+      <button class="filter" data-filter="brand" aria-pressed="false">品牌设计</button>
+      <button class="filter" data-filter="site" aria-pressed="false">独立站</button>
+      <button class="filter" data-filter="ecom" aria-pressed="false">电商社媒</button>
+      <button class="filter" data-filter="aigc" aria-pressed="false">AIGC</button>
+    </div>
+    <div class="grid" id="project-grid">
+      <article class="card" data-category="brand">
+        <a class="card-button" href="#source-p1" data-project="p1" aria-label="查看喜运宝">
+          <div class="card-image gif-slot">
+            <img class="slot-img" src="assets/images/p1-cover.jpg" alt="喜运宝">
+            <span class="view-badge">查看项目</span>
+          </div>
+          <div class="card-info">
+            <div><h3>喜运宝</h3><p>品牌设计，VI 从 0-1 搭建，花西子联名包装，小红书人生一串统筹落地</p></div>
+            <span class="card-type">品牌设计</span>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-category="brand">
+        <a class="card-button" href="#source-p2" data-project="p2" aria-label="查看窑花茶">
+          <div class="card-image gif-slot">
+            <img class="slot-img" src="assets/images/p2-cover.jpg" alt="窑花茶">
+            <span class="view-badge">查看项目</span>
+          </div>
+          <div class="card-info">
+            <div><h3>窑花茶</h3><p>品牌设计，VI 从 0-1 搭建</p></div>
+            <span class="card-type">品牌设计</span>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-category="brand">
+        <a class="card-button" href="#source-p3" data-project="p3" aria-label="查看栖雾">
+          <div class="card-image gif-slot">
+            <img class="slot-img" src="assets/images/p3-cover.jpg" alt="栖雾">
+            <span class="view-badge">查看项目</span>
+          </div>
+          <div class="card-info">
+            <div><h3>栖雾</h3><p>品牌设计，VI 从 0-1 搭建</p></div>
+            <span class="card-type">品牌设计</span>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-category="site">
+        <a class="card-button" href="#source-p4" data-project="p4" aria-label="查看taiora独立站设计">
+          <div class="card-image gif-slot">
+            <img class="slot-img" src="assets/images/p4-cover.jpg" alt="taiora独立站设计">
+            <span class="view-badge">查看项目</span>
+          </div>
+          <div class="card-info">
+            <div><h3>taiora独立站设计</h3><p>海外独立站搭建</p></div>
+            <span class="card-type">独立站</span>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-category="ecom">
+        <a class="card-button" href="#source-p5" data-project="p5" aria-label="查看喜运宝电商社媒">
+          <div class="card-image gif-slot">
+            <img class="slot-img" src="assets/images/p5-cover.jpg" alt="喜运宝电商社媒">
+            <span class="view-badge">查看项目</span>
+          </div>
+          <div class="card-info">
+            <div><h3>喜运宝电商社媒</h3><p>淘宝等电商平台详情图制作，小红书等社媒平台图文制作</p></div>
+            <span class="card-type">电商社媒</span>
+          </div>
+        </a>
+      </article>
+      <article class="card" data-category="aigc">
+        <a class="card-button" href="#source-p6" data-project="p6" aria-label="查看AIGC">
+          <div class="card-image gif-slot">
+            <img class="slot-img" src="assets/images/p6-cover.jpg" alt="AIGC">
+            <span class="view-badge">查看项目</span>
+          </div>
+          <div class="card-info">
+            <div><h3>AIGC</h3><p>电商品牌</p></div>
+            <span class="card-type">AIGC</span>
+          </div>
+        </a>
+      </article>
+    </div>
+    <div class="work-note"><span>更多项目正在整理中</span><span>点击卡片查看项目详情</span></div>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="wrap about-layout">
+      <div class="portrait-wrap">
+        <img src="assets/images/portrait.jpg" alt="金恩添" loading="lazy">
+        <div class="portrait-caption"><span>金恩添</span><span>Jin Entian</span></div>
+      </div>
+      <div>
+        <span class="eyebrow muted">About</span>
+        <h2 id="about-title">让每一个品牌，<br>拥有自己的视觉语言。</h2>
+        <p class="about-copy">多年品牌视觉设计经验，兼具品牌策略思维，主导多个品牌从 0 到 1 的视觉体系搭建与营销活动全案，既能从品牌定位与人群洞察推导视觉策略，又能将策略落地为全渠道统一的品牌表达。</p>
+        <div class="expertise">
+          <span>品牌策略</span><span>视觉识别</span><span>包装设计</span><span>活动策展</span><span>电商视觉</span><span>项目统筹</span>
+        </div>
+        <div class="clients">
+          <span class="eyebrow muted">合作品牌 / 客户</span>
+          <div class="client-list"><span>花西子</span><span>裕丰金融（香港）</span><span>卓航科技</span><span>大坏鼠</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact wrap" id="contact" aria-labelledby="contact-title">
+    <div class="contact-layout">
+      <div>
+        <h2 id="contact-title">一起实现，<br>下一个想法。</h2>
+        <p>期待与君共事。</p>
+      </div>
+      <div class="contact-side">
+        <div class="qr-box">
+          <img src="assets/images/qr.jpg" alt="二维码" loading="lazy">
+          <p class="qr-tel">Tel：15583461663</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <span>© 2026 金恩添 · 品牌设计作品集<br>作品仅用于设计展示，相关品牌权益归各权利人所有。</span>
+      <span><a href="#works">作品</a> · <a href="#about">关于</a></span>
+    </div>
+  </section>
+</main>
+
+  <section class="project-source" id="source-p1" aria-label="喜运宝">
+    <div class="modal-head">
+      <div><h2>喜运宝</h2><p>品牌设计 · 页数自动识别</p></div>
+      <a class="close" href="#works" aria-label="关闭">×</a>
+    </div>
+    <div class="modal-intro">喜运宝珠宝品牌全案：从 0 到 1 搭建品牌视觉体系，完成花西子联名包装设计，并统筹小红书「人生一串」市集的视觉落地。</div>
+    <div class="gallery" data-project="proj01" data-max="40">
+    </div>
+    <div class="modal-footer"><a class="secondary" href="#works">关闭</a><a class="secondary" href="#works">下一个项目 →</a></div>
+  </section>
+
+  <section class="project-source" id="source-p2" aria-label="窑花茶">
+    <div class="modal-head">
+      <div><h2>窑花茶</h2><p>品牌设计 · 页数自动识别</p></div>
+      <a class="close" href="#works" aria-label="关闭">×</a>
+    </div>
+    <div class="modal-intro">窑花茶品牌全案：从 0 到 1 搭建品牌视觉体系。</div>
+    <div class="gallery" data-project="proj02" data-max="40">
+    </div>
+    <div class="modal-footer"><a class="secondary" href="#works">关闭</a><a class="secondary" href="#works">下一个项目 →</a></div>
+  </section>
+
+  <section class="project-source" id="source-p3" aria-label="栖雾">
+    <div class="modal-head">
+      <div><h2>栖雾</h2><p>品牌设计 · 页数自动识别</p></div>
+      <a class="close" href="#works" aria-label="关闭">×</a>
+    </div>
+    <div class="modal-intro">栖雾品牌全案：从 0 到 1 搭建品牌视觉体系。</div>
+    <div class="gallery" data-project="proj03" data-max="40">
+    </div>
+    <div class="modal-footer"><a class="secondary" href="#works">关闭</a><a class="secondary" href="#works">下一个项目 →</a></div>
+  </section>
+
+  <section class="project-source" id="source-p4" aria-label="taiora独立站设计">
+    <div class="modal-head">
+      <div><h2>taiora独立站设计</h2><p>独立站 · 页数自动识别</p></div>
+      <a class="close" href="#works" aria-label="关闭">×</a>
+    </div>
+    <div class="modal-intro">taiora 海外独立站设计：围绕品牌调性完成独立站视觉与页面搭建。</div>
+    <div class="gallery" data-project="proj04" data-max="40">
+    </div>
+    <div class="modal-footer"><a class="secondary" href="#works">关闭</a><a class="secondary" href="#works">下一个项目 →</a></div>
+  </section>
+
+  <section class="project-source" id="source-p5" aria-label="喜运宝电商社媒">
+    <div class="modal-head">
+      <div><h2>喜运宝电商社媒</h2><p>电商社媒 · 页数自动识别 · 动效位可选</p></div>
+      <a class="close" href="#works" aria-label="关闭">×</a>
+    </div>
+    <div class="modal-intro">喜运宝电商与社媒：淘宝等电商平台详情图制作，小红书等社媒平台图文内容制作。</div>
+    <div class="gallery" data-project="proj05" data-max="40">
+      <figure class="gif-slot" data-gif="assets/gifs/project5.gif">
+        <img class="slot-img" src="assets/images/project5-loading.jpg" alt="喜运宝电商社媒 · 动效展示">
+        <figcaption>喜运宝电商社媒 · 动效展示</figcaption>
+      </figure>
+    </div>
+    <div class="modal-footer"><a class="secondary" href="#works">关闭</a><a class="secondary" href="#works">下一个项目 →</a></div>
+  </section>
+
+  <section class="project-source" id="source-p6" aria-label="AIGC">
+    <div class="modal-head">
+      <div><h2>AIGC</h2><p>AIGC · 页数自动识别</p></div>
+      <a class="close" href="#works" aria-label="关闭">×</a>
+    </div>
+    <div class="modal-intro">AIGC：以 AIGC 工具辅助的电商品牌视觉创作。</div>
+    <div class="gallery" data-project="proj06" data-max="40">
+    </div>
+    <div class="modal-footer"><a class="secondary" href="#works">关闭</a><a class="secondary" href="#works">下一个项目 →</a></div>
+  </section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // 动效位：弹窗打开时才加载 GIF（首屏更快）
+    function loadGifs(container) {
+      container.querySelectorAll('.gif-slot[data-gif]').forEach(function (slot) {
+        var src = slot.getAttribute('data-gif');
+        var img = slot.querySelector('.slot-img');
+        if (!src || !img || slot.dataset.gifLoaded) return;
+        slot.dataset.gifLoaded = '1';
+        var test = new Image();
+        test.onload = function () {
+          img.src = src;
+          var badge = slot.querySelector('.gif-badge');
+          if (badge) badge.remove();
+        };
+        test.src = src;
+      });
+    }
+    function onModalOpen() {
+      var id = location.hash.slice(1);
+      if (!id) return;
+      var el = document.getElementById(id);
+      if (el) loadGifs(el);
+    }
+    window.addEventListener('hashchange', onModalOpen);
+    onModalOpen();
+
+    // 自动图集：按 proj01-p1.jpg、p2.jpg… 连续命名，自动发现页数
+    document.querySelectorAll('.gallery[data-project]').forEach(function (gallery) {
+      var name = gallery.getAttribute('data-project');
+      var max = parseInt(gallery.getAttribute('data-max') || '40', 10);
+      var pages = [];
+      var i = 1;
+      (function probe() {
+        if (i > max) return render();
+        var test = new Image();
+        test.onload = function () { pages.push(i); i++; probe(); };
+        test.onerror = function () { render(); };
+        test.src = 'assets/images/' + name + '-p' + i + '.jpg';
+      })();
+      function render() {
+        var frag = document.createDocumentFragment();
+        pages.forEach(function (n) {
+          var f = document.createElement('figure');
+          var img = document.createElement('img');
+          img.src = 'assets/images/' + name + '-p' + n + '.jpg';
+          img.alt = '作品页 ' + n;
+          img.loading = 'lazy';
+          var cap = document.createElement('figcaption');
+          cap.textContent = '第 ' + n + ' 页';
+          f.appendChild(img);
+          f.appendChild(cap);
+          frag.appendChild(f);
+        });
+        gallery.insertBefore(frag, gallery.firstChild);
+      }
+    });
+
+    // 作品筛选
+    var buttons = document.querySelectorAll('.filter');
+    var cards = document.querySelectorAll('#project-grid .card');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+        btn.setAttribute('aria-pressed', 'true');
+        var f = btn.getAttribute('data-filter');
+        cards.forEach(function (c) {
+          var show = f === 'all' || c.getAttribute('data-category') === f;
+          c.hidden = !show;
+        });
+      });
+    });
+  });
+</script>
+</body>
+</html>
