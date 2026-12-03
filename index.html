@@ -23,6 +23,8 @@
   button:focus-visible, a:focus-visible { outline: 3px solid #659c20; outline-offset: 5px }
   button { border: 0 }
   img { display: block; max-width: 100% }
+  picture { display: block }
+  .card-image picture { height: 100% }
   ::selection { background: var(--green) }
   [hidden] { display: none !important }
 
@@ -178,7 +180,7 @@
 </header>
 
 <section class="portfolio-cover" aria-label="作品集封面">
-  <img src="assets/images/cover.jpg" alt="作品集封面" fetchpriority="high">
+  <picture><source media="(min-width: 701px)" srcset="assets/images/cover.jpg"><img fetchpriority="high" src="assets/images/m/cover.jpg" alt="作品集封面"></picture>
 </section>
 
 <main>
@@ -191,7 +193,7 @@
         <a class="pill" href="#works"><span class="dot" aria-hidden="true"></span>探索我的作品</a>
       </div>
       <a href="#source-p1" class="hero-art gif-slot" aria-label="查看项目 01">
-        <img class="slot-img" src="assets/images/hero.jpg" alt="喜运宝 · 天然东方珠宝">
+        <picture><source media="(min-width: 701px)" srcset="assets/images/hero.jpg"><img class="slot-img" src="assets/images/m/hero.jpg" alt="喜运宝 · 天然东方珠宝"></picture>
         <span class="hero-caption"><span>喜运宝</span><span>天然东方珠宝</span></span>
       </a>
     </div>
@@ -216,7 +218,7 @@
       <article class="card" data-category="brand">
         <a class="card-button" href="#source-p1" data-project="p1" aria-label="查看喜运宝">
           <div class="card-image gif-slot">
-            <img class="slot-img" src="assets/images/p1-cover.jpg" alt="喜运宝">
+            <picture><source media="(min-width: 701px)" srcset="assets/images/p1-cover.jpg"><img class="slot-img" src="assets/images/m/p1-cover.jpg" alt="喜运宝"></picture>
             <span class="view-badge">查看项目</span>
           </div>
           <div class="card-info">
@@ -228,7 +230,7 @@
       <article class="card" data-category="brand">
         <a class="card-button" href="#source-p2" data-project="p2" aria-label="查看窑花茶">
           <div class="card-image gif-slot">
-            <img class="slot-img" src="assets/images/p2-cover.jpg" alt="窑花茶">
+            <picture><source media="(min-width: 701px)" srcset="assets/images/p2-cover.jpg"><img class="slot-img" src="assets/images/m/p2-cover.jpg" alt="窑花茶"></picture>
             <span class="view-badge">查看项目</span>
           </div>
           <div class="card-info">
@@ -240,7 +242,7 @@
       <article class="card" data-category="brand">
         <a class="card-button" href="#source-p3" data-project="p3" aria-label="查看栖雾">
           <div class="card-image gif-slot">
-            <img class="slot-img" src="assets/images/p3-cover.jpg" alt="栖雾">
+            <picture><source media="(min-width: 701px)" srcset="assets/images/p3-cover.jpg"><img class="slot-img" src="assets/images/m/p3-cover.jpg" alt="栖雾"></picture>
             <span class="view-badge">查看项目</span>
           </div>
           <div class="card-info">
@@ -252,7 +254,7 @@
       <article class="card" data-category="site">
         <a class="card-button" href="#source-p4" data-project="p4" aria-label="查看taiora独立站设计">
           <div class="card-image gif-slot">
-            <img class="slot-img" src="assets/images/p4-cover.jpg" alt="taiora独立站设计">
+            <picture><source media="(min-width: 701px)" srcset="assets/images/p4-cover.jpg"><img class="slot-img" src="assets/images/m/p4-cover.jpg" alt="taiora独立站设计"></picture>
             <span class="view-badge">查看项目</span>
           </div>
           <div class="card-info">
@@ -264,7 +266,7 @@
       <article class="card" data-category="ecom">
         <a class="card-button" href="#source-p5" data-project="p5" aria-label="查看喜运宝电商社媒">
           <div class="card-image gif-slot">
-            <img class="slot-img" src="assets/images/p5-cover.jpg" alt="喜运宝电商社媒">
+            <picture><source media="(min-width: 701px)" srcset="assets/images/p5-cover.jpg"><img class="slot-img" src="assets/images/m/p5-cover.jpg" alt="喜运宝电商社媒"></picture>
             <span class="view-badge">查看项目</span>
           </div>
           <div class="card-info">
@@ -276,7 +278,7 @@
       <article class="card" data-category="aigc">
         <a class="card-button" href="#source-p6" data-project="p6" aria-label="查看AIGC">
           <div class="card-image gif-slot">
-            <img class="slot-img" src="assets/images/p6-cover.jpg" alt="AIGC">
+            <picture><source media="(min-width: 701px)" srcset="assets/images/p6-cover.jpg"><img class="slot-img" src="assets/images/m/p6-cover.jpg" alt="AIGC"></picture>
             <span class="view-badge">查看项目</span>
           </div>
           <div class="card-info">
@@ -292,7 +294,7 @@
   <section class="about" id="about" aria-labelledby="about-title">
     <div class="wrap about-layout">
       <div class="portrait-wrap">
-        <img src="assets/images/portrait.jpg" alt="金恩添" loading="lazy">
+        <picture><source media="(min-width: 701px)" srcset="assets/images/portrait.jpg"><img loading="lazy" src="assets/images/m/portrait.jpg" alt="金恩添"></picture>
         <div class="portrait-caption"><span>金恩添</span><span>Jin Entian</span></div>
       </div>
       <div>
@@ -409,13 +411,22 @@
         var img = slot.querySelector('.slot-img');
         if (!src || !img || slot.dataset.gifLoaded) return;
         slot.dataset.gifLoaded = '1';
+        var small = window.matchMedia('(max-width: 700px)').matches;
+        var cand = small ? src.replace('/gifs/', '/gifs/m/') : src;
         var test = new Image();
         test.onload = function () {
-          img.src = src;
+          img.src = cand;
           var badge = slot.querySelector('.gif-badge');
           if (badge) badge.remove();
         };
-        test.src = src;
+        test.onerror = function () {
+          if (cand !== src) {
+            var t2 = new Image();
+            t2.onload = function () { img.src = src; };
+            t2.src = src;
+          }
+        };
+        test.src = cand;
       });
     }
     function onModalOpen() {
@@ -428,6 +439,7 @@
     onModalOpen();
 
     // 自动图集：按 proj01-p1.jpg、p2.jpg… 连续命名，自动发现页数
+    var smallScreen = window.matchMedia('(max-width: 700px)').matches;
     document.querySelectorAll('.gallery[data-project]').forEach(function (gallery) {
       var name = gallery.getAttribute('data-project');
       var max = parseInt(gallery.getAttribute('data-max') || '40', 10);
@@ -445,7 +457,9 @@
         pages.forEach(function (n) {
           var f = document.createElement('figure');
           var img = document.createElement('img');
-          img.src = 'assets/images/' + name + '-p' + n + '.jpg';
+          var dSrc = 'assets/images/' + name + '-p' + n + '.jpg';
+          img.src = smallScreen ? ('assets/images/m/' + name + '-p' + n + '.jpg') : dSrc;
+          if (smallScreen) img.onerror = function () { this.onerror = null; this.src = dSrc; };
           img.alt = '作品页 ' + n;
           img.loading = 'lazy';
           var cap = document.createElement('figcaption');
